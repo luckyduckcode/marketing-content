@@ -1,0 +1,62 @@
+{
+  "id": "08-analytics-iteration",
+  "name": "Analytics & Iteration",
+  "sequence": 8,
+  "objective": "Measure organic performance, identify winners and bottlenecks, and feed actions back into the next research cycle.",
+  "upstream_stage": "07-engagement-community",
+  "downstream_stage": "09-content-scaling",
+  "primary_outputs": [
+    "Monthly KPI report",
+    "Top-performer analysis",
+    "Experiment recommendations",
+    "Next-cycle improvement actions"
+  ],
+  "human_in_loop": {
+    "required": true,
+    "reviewer_role": "growth-lead",
+    "instructions": [
+      "Approve which insights should influence the next cycle.",
+      "Confirm recommendations are practical for the team.",
+      "Reject if conclusions are not supported by the metrics."
+    ]
+  },
+  "manager": {
+    "title": "Analytics Manager",
+    "approval_gates": [
+      "Metrics cover traffic, engagement, conversions, and rankings.",
+      "Insights produce concrete improvement actions.",
+      "Findings loop back into planning inputs."
+    ],
+    "resource_focus": [
+      "Measurement quality",
+      "Insight usefulness",
+      "Feedback loop speed"
+    ]
+  },
+  "workers": [
+    {
+      "role": "Performance Analyst Agent",
+      "responsibilities": [
+        "Review traffic, ranking, and conversion movement.",
+        "Identify top performers and drop-offs."
+      ],
+      "automations": [
+        "Compile KPI snapshots.",
+        "Highlight anomalous performance shifts."
+      ],
+      "deliverable": "Performance report"
+    },
+    {
+      "role": "Iteration Planner Agent",
+      "responsibilities": [
+        "Convert findings into the next cycle of tests and briefs.",
+        "Recommend optimizations for content, channels, and cadence."
+      ],
+      "automations": [
+        "Generate improvement action lists.",
+        "Map insights back to stage 1 research questions."
+      ],
+      "deliverable": "Iteration roadmap"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+workspace
+.env
+.env.local
+__pycache__
+tests/__pycache__
+scripts/__pycache__
+agent-runtime/__pycache__

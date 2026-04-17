@@ -1,0 +1,62 @@
+{
+  "id": "04-review-optimization",
+  "name": "Review, Edit & Optimization",
+  "sequence": 4,
+  "objective": "Refine content for accuracy, tone, readability, and search performance before approval.",
+  "upstream_stage": "03-content-creation",
+  "downstream_stage": "05-approval-scheduling",
+  "primary_outputs": [
+    "Edited content",
+    "SEO metadata",
+    "Fact-check notes",
+    "Optimization checklist"
+  ],
+  "human_in_loop": {
+    "required": true,
+    "reviewer_role": "editorial-lead",
+    "instructions": [
+      "Approve brand voice, accuracy, and editorial quality.",
+      "Confirm SEO changes did not damage readability.",
+      "Reject if any claim still needs fact-checking."
+    ]
+  },
+  "manager": {
+    "title": "Editorial SEO Manager",
+    "approval_gates": [
+      "Grammar and tone fit brand standards.",
+      "SEO structure is complete.",
+      "Claims and sources are fact-checked."
+    ],
+    "resource_focus": [
+      "Quality control",
+      "Search readiness",
+      "Brand consistency"
+    ]
+  },
+  "workers": [
+    {
+      "role": "Editor Agent",
+      "responsibilities": [
+        "Tighten copy for clarity and voice.",
+        "Flag weak logic or unsupported claims."
+      ],
+      "automations": [
+        "Run editorial QA passes.",
+        "Generate revision notes."
+      ],
+      "deliverable": "Polished copy draft"
+    },
+    {
+      "role": "SEO Optimization Agent",
+      "responsibilities": [
+        "Optimize headings, meta text, and readability.",
+        "Check keyword usage against search intent."
+      ],
+      "automations": [
+        "Create metadata suggestions.",
+        "Score content against SEO criteria."
+      ],
+      "deliverable": "SEO optimization pack"
+    }
+  ]
+}

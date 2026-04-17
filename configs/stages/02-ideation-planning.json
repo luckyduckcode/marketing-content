@@ -1,0 +1,61 @@
+{
+  "id": "02-ideation-planning",
+  "name": "Ideation & Planning",
+  "sequence": 2,
+  "objective": "Turn research into an editorial calendar and execution-ready briefs for the content team.",
+  "upstream_stage": "01-strategy-research",
+  "downstream_stage": "03-content-creation",
+  "primary_outputs": [
+    "Editorial calendar",
+    "Campaign themes",
+    "Detailed content briefs"
+  ],
+  "human_in_loop": {
+    "required": true,
+    "reviewer_role": "content-director",
+    "instructions": [
+      "Approve the calendar priorities and publishing cadence.",
+      "Check that briefs are specific enough for downstream content creation.",
+      "Reject if campaign themes drift from the approved strategy."
+    ]
+  },
+  "manager": {
+    "title": "Planning Manager",
+    "approval_gates": [
+      "Topics align to content pillars and buyer journey.",
+      "Calendar balances channels and formats.",
+      "Each brief has a single primary intent."
+    ],
+    "resource_focus": [
+      "Publishing cadence",
+      "Cross-channel alignment",
+      "Production readiness"
+    ]
+  },
+  "workers": [
+    {
+      "role": "Topic Strategist",
+      "responsibilities": [
+        "Generate topic clusters from research outputs.",
+        "Prioritize ideas by business relevance and search value."
+      ],
+      "automations": [
+        "Rank ideas by strategic fit.",
+        "Draft campaign theme lists."
+      ],
+      "deliverable": "Topic backlog"
+    },
+    {
+      "role": "Content Planner",
+      "responsibilities": [
+        "Create the 4-8 week editorial calendar.",
+        "Write production briefs for each asset."
+      ],
+      "automations": [
+        "Generate brief templates.",
+        "Map deadlines to stages and owners."
+      ],
+      "deliverable": "Editorial calendar and briefs"
+    }
+  ]
+}

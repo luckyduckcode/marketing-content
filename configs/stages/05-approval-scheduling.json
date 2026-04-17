@@ -1,0 +1,62 @@
+{
+  "id": "05-approval-scheduling",
+  "name": "Approval & Scheduling",
+  "sequence": 5,
+  "objective": "Secure final sign-off, create channel packaging, and place approved content into the publishing queue.",
+  "upstream_stage": "04-review-optimization",
+  "downstream_stage": "06-publishing-distribution",
+  "primary_outputs": [
+    "Approved content queue",
+    "Captions and snippets",
+    "Email subject lines",
+    "Publishing schedule"
+  ],
+  "human_in_loop": {
+    "required": true,
+    "reviewer_role": "brand-approver",
+    "instructions": [
+      "Give final go/no-go approval before publishing.",
+      "Confirm captions, snippets, and scheduling metadata are correct.",
+      "Reject if any asset still has unresolved stakeholder feedback."
+    ]
+  },
+  "manager": {
+    "title": "Approval Manager",
+    "approval_gates": [
+      "Stakeholder feedback is resolved.",
+      "Each asset has scheduling metadata.",
+      "Channel packaging is complete."
+    ],
+    "resource_focus": [
+      "Approval velocity",
+      "Calendar accuracy",
+      "Launch readiness"
+    ]
+  },
+  "workers": [
+    {
+      "role": "Stakeholder Review Agent",
+      "responsibilities": [
+        "Package work for approval.",
+        "Capture and reconcile requested changes."
+      ],
+      "automations": [
+        "Summarize approval feedback.",
+        "Track sign-off status."
+      ],
+      "deliverable": "Approved asset ledger"
+    },
+    {
+      "role": "Scheduling Agent",
+      "responsibilities": [
+        "Create final captions, snippets, and send timing.",
+        "Queue content by channel and campaign."
+      ],
+      "automations": [
+        "Generate schedule manifests.",
+        "Attach asset metadata for publishers."
+      ],
+      "deliverable": "Publishing queue manifest"
+    }
+  ]
+}

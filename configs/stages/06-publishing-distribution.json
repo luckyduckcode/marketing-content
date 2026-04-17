@@ -1,0 +1,84 @@
+{
+  "id": "06-publishing-distribution",
+  "name": "Publishing & Distribution",
+  "sequence": 6,
+  "objective": "Publish assets to owned channels and repurpose major content into multiple organic distribution formats.",
+  "upstream_stage": "05-approval-scheduling",
+  "downstream_stage": "07-engagement-community",
+  "primary_outputs": [
+    "Published blog or site content",
+    "Live social posts",
+    "Newsletter sends",
+    "Repurposed channel assets"
+  ],
+  "telegram_delivery": {
+    "enabled": true,
+    "recipient_role": "owner-operator",
+    "message_title": "Manual social posting package",
+    "target_platforms": [
+      "Telegram review inbox",
+      "Manual posting destinations"
+    ],
+    "instructions": [
+      "Review the package and finalize any social copy edits.",
+      "Post manually to your social accounts after approval.",
+      "Keep the package in Telegram as the operator inbox for manual distribution."
+    ],
+    "content_slots": [
+      {
+        "label": "Primary social caption",
+        "format": "short-form post",
+        "placeholder": "Add the final social caption here before sending."
+      },
+      {
+        "label": "Thread or carousel outline",
+        "format": "multi-part post",
+        "placeholder": "Add the thread, carousel slides, or post sequence here."
+      },
+      {
+        "label": "Hashtags and CTA",
+        "format": "supporting copy",
+        "placeholder": "Add hashtags, mentions, and the final call to action here."
+      }
+    ]
+  },
+  "manager": {
+    "title": "Distribution Manager",
+    "approval_gates": [
+      "Core content is live in the correct channel.",
+      "Repurposed assets preserve message consistency.",
+      "Tracking metadata is attached before launch."
+    ],
+    "resource_focus": [
+      "Distribution breadth",
+      "Channel consistency",
+      "Repurposing efficiency"
+    ]
+  },
+  "workers": [
+    {
+      "role": "Publisher Agent",
+      "responsibilities": [
+        "Publish approved assets to site, blog, or newsletter systems.",
+        "Confirm channel-specific formatting."
+      ],
+      "automations": [
+        "Prepare publish manifests.",
+        "Check asset completeness before go-live."
+      ],
+      "deliverable": "Live publishing record"
+    },
+    {
+      "role": "Repurposing Agent",
+      "responsibilities": [
+        "Turn one core piece into multiple derivative assets.",
+        "Package adaptations for social, email, and media channels."
+      ],
+      "automations": [
+        "Generate derivative asset lists.",
+        "Track reuse opportunities by campaign."
+      ],
+      "deliverable": "Repurposed asset bundle"
+    }
+  ]
+}

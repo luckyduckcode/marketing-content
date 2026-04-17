@@ -1,0 +1,53 @@
+{
+  "id": "03-content-creation",
+  "name": "Content Creation",
+  "sequence": 3,
+  "objective": "Produce raw content assets across written, visual, and multimedia formats from approved briefs.",
+  "upstream_stage": "02-ideation-planning",
+  "downstream_stage": "04-review-optimization",
+  "primary_outputs": [
+    "Blog drafts",
+    "Social threads",
+    "Video or podcast scripts",
+    "Design-ready asset requests"
+  ],
+  "manager": {
+    "title": "Creation Manager",
+    "approval_gates": [
+      "Drafts match the brief and intended audience.",
+      "Assets are complete enough for editorial review.",
+      "Repurposing opportunities are identified early."
+    ],
+    "resource_focus": [
+      "Throughput",
+      "Content depth",
+      "Repurposing leverage"
+    ]
+  },
+  "workers": [
+    {
+      "role": "Writer Agent",
+      "responsibilities": [
+        "Draft long-form and short-form written content.",
+        "Translate briefs into narrative structures."
+      ],
+      "automations": [
+        "Generate draft outlines.",
+        "Create channel-specific text variants."
+      ],
+      "deliverable": "Written draft set"
+    },
+    {
+      "role": "Creative Production Agent",
+      "responsibilities": [
+        "Prepare multimedia and design production requests.",
+        "Package scripts, captions, and creative notes."
+      ],
+      "automations": [
+        "Convert long-form content into asset request packets.",
+        "Build repurposing checklists."
+      ],
+      "deliverable": "Creative asset packet"
+    }
+  ]
+}

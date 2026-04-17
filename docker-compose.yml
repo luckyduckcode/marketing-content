@@ -1,0 +1,243 @@
+x-gpu-runtime: &gpu-runtime
+  gpus: all
+  environment:
+    NVIDIA_VISIBLE_DEVICES: all
+    NVIDIA_DRIVER_CAPABILITIES: compute,utility
+
+x-on-demand: &on-demand
+  profiles:
+    - on-demand
+
+services:
+  local-model-runtime:
+    <<: [*gpu-runtime, *on-demand]
+    image: ollama/ollama:latest
+    volumes:
+      - ./workspace/ollama:/root/.ollama
+    networks:
+      - marketing-factory
+
+  local-visual-runtime:
+    <<: [*gpu-runtime, *on-demand]
+    image: ghcr.io/hiddenswitch/comfyui:latest
+    ports:
+      - "8188:8188"
+    volumes:
+      - ./workspace/visual-runtime/output:/workspace/output
+      - ./workspace/visual-runtime/input:/workspace/input
+      - ./workspace/visual-runtime/models:/workspace/models
+      - ./workspace/visual-runtime/custom_nodes:/workspace/custom_nodes
+    networks:
+      - marketing-factory
+
+  master-coordinator:
+    <<: *on-demand
+    build:
+      context: .
+      dockerfile: agent-runtime/Dockerfile
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    command:
+      - master
+      - --pipeline
+      - /configs/pipeline.json
+      - --output-dir
+      - /workspace
+    environment: &agent-env
+      ORGANIZATION_NAME: ${ORGANIZATION_NAME:-Digital Marketing Assembly Line}
+      PICOCLAW_MODEL_ENDPOINT: ${PICOCLAW_MODEL_ENDPOINT:-http://local-model-runtime:11434}
+      PICOCLAW_MASTER_MODEL_NAME: ${PICOCLAW_MASTER_MODEL_NAME:-qwen2.5:7b}
+      PICOCLAW_MANAGER_MODEL_NAME: ${PICOCLAW_MANAGER_MODEL_NAME:-qwen2.5:7b}
+      PICOCLAW_WORKER_MODEL_NAME: ${PICOCLAW_WORKER_MODEL_NAME:-llama3.2:3b}
+      PICOCLAW_COPYWRITER_MODEL_NAME: ${PICOCLAW_COPYWRITER_MODEL_NAME:-qwen2.5:7b}
+      PICOCLAW_COPYWRITING_ENABLED: ${PICOCLAW_COPYWRITING_ENABLED:-true}
+      PICOCLAW_MASTER_QUEUE_NAME: ${PICOCLAW_MASTER_QUEUE_NAME:-qwen2-5-7b}
+      PICOCLAW_MANAGER_QUEUE_NAME: ${PICOCLAW_MANAGER_QUEUE_NAME:-qwen2-5-7b}
+      PICOCLAW_WORKER_QUEUE_NAME: ${PICOCLAW_WORKER_QUEUE_NAME:-llama3-2-3b}
+      PICOCLAW_COPYWRITER_QUEUE_NAME: ${PICOCLAW_COPYWRITER_QUEUE_NAME:-qwen2-5-7b-copywriter}
+      PICOCLAW_MASTER_QUEUE_MAX_CONCURRENCY: ${PICOCLAW_MASTER_QUEUE_MAX_CONCURRENCY:-1}
+      PICOCLAW_MANAGER_QUEUE_MAX_CONCURRENCY: ${PICOCLAW_MANAGER_QUEUE_MAX_CONCURRENCY:-1}
+      PICOCLAW_WORKER_QUEUE_MAX_CONCURRENCY: ${PICOCLAW_WORKER_QUEUE_MAX_CONCURRENCY:-1}
+      PICOCLAW_COPYWRITER_QUEUE_MAX_CONCURRENCY: ${PICOCLAW_COPYWRITER_QUEUE_MAX_CONCURRENCY:-1}
+      PICOCLAW_QUEUE_DIR: ${PICOCLAW_QUEUE_DIR:-/workspace/queues}
+      PICOCLAW_QUEUE_POLL_SECONDS: ${PICOCLAW_QUEUE_POLL_SECONDS:-0.25}
+      PICOCLAW_QUEUE_TIMEOUT_SECONDS: ${PICOCLAW_QUEUE_TIMEOUT_SECONDS:-1800}
+      PICOCLAW_STAGE_WAIT_POLL_SECONDS: ${PICOCLAW_STAGE_WAIT_POLL_SECONDS:-0.5}
+      PICOCLAW_STAGE_WAIT_TIMEOUT_SECONDS: ${PICOCLAW_STAGE_WAIT_TIMEOUT_SECONDS:-1800}
+      PICOCLAW_COPYWRITER_TIMEOUT_SECONDS: ${PICOCLAW_COPYWRITER_TIMEOUT_SECONDS:-180}
+      PICOCLAW_COPYWRITER_TEMPERATURE: ${PICOCLAW_COPYWRITER_TEMPERATURE:-0.7}
+      PICOCLAW_MODEL_NAME: ${PICOCLAW_MODEL_NAME:-llama3.2:3b}
+      PICOCLAW_VISUAL_GENERATION_ENABLED: ${PICOCLAW_VISUAL_GENERATION_ENABLED:-true}
+      PICOCLAW_VISUAL_BATCH_SIZE: ${PICOCLAW_VISUAL_BATCH_SIZE:-24}
+      PICOCLAW_VISUAL_IMAGE_VARIANTS: ${PICOCLAW_VISUAL_IMAGE_VARIANTS:-1}
+      PICOCLAW_VISUAL_VIDEO_VARIANTS: ${PICOCLAW_VISUAL_VIDEO_VARIANTS:-1}
+      PICOCLAW_VISUAL_RUNTIME_TYPE: ${PICOCLAW_VISUAL_RUNTIME_TYPE:-comfyui}
+      PICOCLAW_VISUAL_MODEL_ENDPOINT: ${PICOCLAW_VISUAL_MODEL_ENDPOINT:-http://local-visual-runtime:8188}
+      PICOCLAW_VISUAL_WORKFLOW_PATH: ${PICOCLAW_VISUAL_WORKFLOW_PATH:-/configs/workflows/flux-klein-image-workflow.json}
+      PICOCLAW_VISUAL_CHECKPOINT_NAME: ${PICOCLAW_VISUAL_CHECKPOINT_NAME:-dreamshaper_8.safetensors}
+      PICOCLAW_VISUAL_IMAGE_RUNTIME_TYPE: ${PICOCLAW_VISUAL_IMAGE_RUNTIME_TYPE:-comfyui}
+      PICOCLAW_VISUAL_IMAGE_MODEL_ENDPOINT: ${PICOCLAW_VISUAL_IMAGE_MODEL_ENDPOINT:-http://local-visual-runtime:8188}
+      PICOCLAW_VISUAL_IMAGE_WORKFLOW_PATH: ${PICOCLAW_VISUAL_IMAGE_WORKFLOW_PATH:-/configs/workflows/flux-klein-image-workflow.json}
+      PICOCLAW_VISUAL_IMAGE_MODEL_NAME: ${PICOCLAW_VISUAL_IMAGE_MODEL_NAME:-flux-2-klein-9b-Q5_0.gguf}
+      PICOCLAW_VISUAL_IMAGE_CHECKPOINT_NAME: ${PICOCLAW_VISUAL_IMAGE_CHECKPOINT_NAME:-flux-2-klein-9b-Q5_0.gguf}
+      PICOCLAW_VISUAL_IMAGE_TEXT_ENCODER_NAME: ${PICOCLAW_VISUAL_IMAGE_TEXT_ENCODER_NAME:-qwen_3_8b_fp8mixed.safetensors}
+      PICOCLAW_VISUAL_IMAGE_VAE_NAME: ${PICOCLAW_VISUAL_IMAGE_VAE_NAME:-flux2-vae.safetensors}
+      PICOCLAW_VISUAL_VIDEO_RUNTIME_TYPE: ${PICOCLAW_VISUAL_VIDEO_RUNTIME_TYPE:-comfyui}
+      PICOCLAW_VISUAL_VIDEO_MODEL_ENDPOINT: ${PICOCLAW_VISUAL_VIDEO_MODEL_ENDPOINT:-http://local-visual-runtime:8188}
+      PICOCLAW_VISUAL_VIDEO_WORKFLOW_PATH: ${PICOCLAW_VISUAL_VIDEO_WORKFLOW_PATH:-/configs/workflows/ltx-distilled-video-workflow.json}
+      PICOCLAW_VISUAL_VIDEO_MODEL_NAME: ${PICOCLAW_VISUAL_VIDEO_MODEL_NAME:-ltxv-2b-0.9.8-distilled.safetensors}
+      PICOCLAW_VISUAL_VIDEO_FRAME_RATE: ${PICOCLAW_VISUAL_VIDEO_FRAME_RATE:-25}
+      PICOCLAW_VISUAL_NEGATIVE_PROMPT: ${PICOCLAW_VISUAL_NEGATIVE_PROMPT:-low quality, blurry, distorted, watermark, text, logo}
+      PICOCLAW_VISUAL_WIDTH: ${PICOCLAW_VISUAL_WIDTH:-1024}
+      PICOCLAW_VISUAL_HEIGHT: ${PICOCLAW_VISUAL_HEIGHT:-1024}
+      PICOCLAW_VISUAL_STEPS: ${PICOCLAW_VISUAL_STEPS:-20}
+      PICOCLAW_VISUAL_CFG: ${PICOCLAW_VISUAL_CFG:-7.0}
+      PICOCLAW_VISUAL_SAMPLER_NAME: ${PICOCLAW_VISUAL_SAMPLER_NAME:-euler}
+      PICOCLAW_VISUAL_SCHEDULER: ${PICOCLAW_VISUAL_SCHEDULER:-normal}
+      PICOCLAW_VISUAL_TIMEOUT_SECONDS: ${PICOCLAW_VISUAL_TIMEOUT_SECONDS:-600}
+      PICOCLAW_VISUAL_VIDEO_DURATION_SECONDS: ${PICOCLAW_VISUAL_VIDEO_DURATION_SECONDS:-6}
+    extra_hosts: &agent-extra-hosts
+      - "host.docker.internal:host-gateway"
+    volumes: &agent-volumes
+      - ./configs:/configs:ro
+      - ./workspace:/workspace
+    networks:
+      - marketing-factory
+
+  strategy-research:
+    <<: *on-demand
+    build:
+      context: .
+      dockerfile: agent-runtime/Dockerfile
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    command: [node, --stage, /configs/stages/01-strategy-research.json, --output-dir, /workspace]
+    environment: *agent-env
+    extra_hosts: *agent-extra-hosts
+    volumes: *agent-volumes
+    depends_on:
+      - master-coordinator
+    networks:
+      - marketing-factory
+
+  ideation-planning:
+    <<: *on-demand
+    build:
+      context: .
+      dockerfile: agent-runtime/Dockerfile
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    command: [node, --stage, /configs/stages/02-ideation-planning.json, --output-dir, /workspace]
+    environment: *agent-env
+    extra_hosts: *agent-extra-hosts
+    volumes: *agent-volumes
+    depends_on:
+      - master-coordinator
+    networks:
+      - marketing-factory
+
+  content-creation:
+    <<: *on-demand
+    build:
+      context: .
+      dockerfile: agent-runtime/Dockerfile
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    command: [node, --stage, /configs/stages/03-content-creation.json, --output-dir, /workspace]
+    environment: *agent-env
+    extra_hosts: *agent-extra-hosts
+    volumes: *agent-volumes
+    depends_on:
+      - master-coordinator
+    networks:
+      - marketing-factory
+
+  review-optimization:
+    <<: *on-demand
+    build:
+      context: .
+      dockerfile: agent-runtime/Dockerfile
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    command: [node, --stage, /configs/stages/04-review-optimization.json, --output-dir, /workspace]
+    environment: *agent-env
+    extra_hosts: *agent-extra-hosts
+    volumes: *agent-volumes
+    depends_on:
+      - master-coordinator
+    networks:
+      - marketing-factory
+
+  approval-scheduling:
+    <<: *on-demand
+    build:
+      context: .
+      dockerfile: agent-runtime/Dockerfile
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    command: [node, --stage, /configs/stages/05-approval-scheduling.json, --output-dir, /workspace]
+    environment: *agent-env
+    extra_hosts: *agent-extra-hosts
+    volumes: *agent-volumes
+    depends_on:
+      - master-coordinator
+    networks:
+      - marketing-factory
+
+  publishing-distribution:
+    <<: *on-demand
+    build:
+      context: .
+      dockerfile: agent-runtime/Dockerfile
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    command: [node, --stage, /configs/stages/06-publishing-distribution.json, --output-dir, /workspace]
+    environment: *agent-env
+    extra_hosts: *agent-extra-hosts
+    volumes: *agent-volumes
+    depends_on:
+      - master-coordinator
+    networks:
+      - marketing-factory
+
+  engagement-community:
+    <<: *on-demand
+    build:
+      context: .
+      dockerfile: agent-runtime/Dockerfile
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    command: [node, --stage, /configs/stages/07-engagement-community.json, --output-dir, /workspace]
+    environment: *agent-env
+    extra_hosts: *agent-extra-hosts
+    volumes: *agent-volumes
+    depends_on:
+      - master-coordinator
+    networks:
+      - marketing-factory
+
+  analytics-iteration:
+    <<: *on-demand
+    build:
+      context: .
+      dockerfile: agent-runtime/Dockerfile
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    command: [node, --stage, /configs/stages/08-analytics-iteration.json, --output-dir, /workspace]
+    environment: *agent-env
+    extra_hosts: *agent-extra-hosts
+    volumes: *agent-volumes
+    depends_on:
+      - master-coordinator
+    networks:
+      - marketing-factory
+
+  content-scaling:
+    <<: *on-demand
+    build:
+      context: .
+      dockerfile: agent-runtime/Dockerfile
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    command: [node, --stage, /configs/stages/09-content-scaling.json, --output-dir, /workspace]
+    environment: *agent-env
+    extra_hosts: *agent-extra-hosts
+    volumes: *agent-volumes
+    depends_on:
+      - master-coordinator
+    networks:
+      - marketing-factory
+
+networks:
+  marketing-factory:
+    driver: bridge

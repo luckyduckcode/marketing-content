@@ -1,0 +1,76 @@
+{
+  "pipeline_name": "Organic Digital Marketing Assembly Line",
+  "goal": "Create a repeatable, scalable system for consistent organic growth across SEO, social, email, and content without relying on ad spend.",
+  "coordinator": {
+    "title": "Master Marketing Coordinator",
+    "responsibilities": [
+      "Sequence the nine-stage assembly line.",
+      "Review stage handoffs and blockers.",
+      "Aggregate reporting for stakeholders.",
+      "Feed analytics back into the next planning cycle.",
+      "Scale winning themes into a longer-range publishing system."
+    ]
+  },
+  "channels": [
+    "SEO",
+    "Blog",
+    "Social",
+    "Email",
+    "Video"
+  ],
+  "success_metrics": [
+    "Organic traffic growth",
+    "Keyword ranking improvement",
+    "Time on page and bounce rate",
+    "Social engagement rate",
+    "Email open and click rates",
+    "Lead magnet downloads and conversions"
+  ],
+  "stages": [
+    {
+      "id": "01-strategy-research",
+      "service": "strategy-research",
+      "config": "/configs/stages/01-strategy-research.json"
+    },
+    {
+      "id": "02-ideation-planning",
+      "service": "ideation-planning",
+      "config": "/configs/stages/02-ideation-planning.json"
+    },
+    {
+      "id": "03-content-creation",
+      "service": "content-creation",
+      "config": "/configs/stages/03-content-creation.json"
+    },
+    {
+      "id": "04-review-optimization",
+      "service": "review-optimization",
+      "config": "/configs/stages/04-review-optimization.json"
+    },
+    {
+      "id": "05-approval-scheduling",
+      "service": "approval-scheduling",
+      "config": "/configs/stages/05-approval-scheduling.json"
+    },
+    {
+      "id": "06-publishing-distribution",
+      "service": "publishing-distribution",
+      "config": "/configs/stages/06-publishing-distribution.json"
+    },
+    {
+      "id": "07-engagement-community",
+      "service": "engagement-community",
+      "config": "/configs/stages/07-engagement-community.json"
+    },
+    {
+      "id": "08-analytics-iteration",
+      "service": "analytics-iteration",
+      "config": "/configs/stages/08-analytics-iteration.json"
+    },
+    {
+      "id": "09-content-scaling",
+      "service": "content-scaling",
+      "config": "/configs/stages/09-content-scaling.json"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+# Local secrets
+.env
+.env.local
+.env.*
+!.env.example
+
+# Generated runtime state
+workspace/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Editor and OS noise
+.DS_Store
+
+# Local one-off artifact
+/json

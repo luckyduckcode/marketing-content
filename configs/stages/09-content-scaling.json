@@ -1,0 +1,55 @@
+{
+  "id": "09-content-scaling",
+  "name": "Content Scaling",
+  "sequence": 9,
+  "objective": "Expand winning campaign angles into a daily 90-day publishing system for every active platform so output volume can scale without losing message consistency.",
+  "upstream_stage": "08-analytics-iteration",
+  "downstream_stage": "01-strategy-research",
+  "primary_outputs": [
+    "90-day platform publishing plan",
+    "Daily cross-platform content matrix",
+    "Repurposing rules",
+    "Scaling priorities",
+    "Visual generation batch plan",
+    "Bundled local visual assets"
+  ],
+  "manager": {
+    "title": "Scale Manager",
+    "approval_gates": [
+      "Each active platform has daily coverage for the full 90-day window.",
+      "Scaling plan reuses proven hooks, proof points, and objections from analytics.",
+      "Daily volume is organized enough for operators to execute consistently."
+    ],
+    "resource_focus": [
+      "Content volume",
+      "Message consistency",
+      "Repurposing efficiency"
+    ]
+  },
+  "workers": [
+    {
+      "role": "Calendar Expansion Agent",
+      "responsibilities": [
+        "Turn winning campaign themes into a 90-day daily schedule.",
+        "Map each day to platform-specific content slots."
+      ],
+      "automations": [
+        "Generate daily publishing matrix.",
+        "Rotate pillars, proof points, and objections across the quarter."
+      ],
+      "deliverable": "Quarterly daily content calendar"
+    },
+    {
+      "role": "Repurposing Scale Agent",
+      "responsibilities": [
+        "Define how core ideas should be reused across channels at higher volume.",
+        "Make sure high-performing angles show up repeatedly without going stale."
+      ],
+      "automations": [
+        "Build platform scaling targets.",
+        "Generate reuse and repackaging rules."
+      ],
+      "deliverable": "Scaling matrix and reuse rules"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "07-engagement-community",
+  "name": "Engagement & Community",
+  "sequence": 7,
+  "objective": "Manage post-publication interaction, deepen community relationships, and encourage user-generated content loops.",
+  "upstream_stage": "06-publishing-distribution",
+  "downstream_stage": "08-analytics-iteration",
+  "primary_outputs": [
+    "Reply logs",
+    "Community insights",
+    "Escalation notes",
+    "UGC prompts"
+  ],
+  "manager": {
+    "title": "Community Manager",
+    "approval_gates": [
+      "Replies follow brand voice and escalation policy.",
+      "Meaningful conversations are captured for insight reuse.",
+      "UGC opportunities are identified."
+    ],
+    "resource_focus": [
+      "Response quality",
+      "Relationship depth",
+      "Community signal capture"
+    ]
+  },
+  "workers": [
+    {
+      "role": "Engagement Agent",
+      "responsibilities": [
+        "Draft replies and moderation actions.",
+        "Route complex conversations for escalation."
+      ],
+      "automations": [
+        "Cluster comment themes.",
+        "Prioritize message queues."
+      ],
+      "deliverable": "Interaction response log"
+    },
+    {
+      "role": "Community Insight Agent",
+      "responsibilities": [
+        "Extract sentiment, objections, and testimonials.",
+        "Recommend relationship-building follow-ups."
+      ],
+      "automations": [
+        "Summarize recurring community requests.",
+        "Identify UGC and advocacy triggers."
+      ],
+      "deliverable": "Community insight digest"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "01-strategy-research",
+  "name": "Strategy & Research",
+  "sequence": 1,
+  "objective": "Research the market, audience, search intent, and buyer journey to define what the downstream content system should produce.",
+  "upstream_stage": null,
+  "downstream_stage": "02-ideation-planning",
+  "primary_outputs": [
+    "Audience personas",
+    "Keyword research map",
+    "Competitor gap report",
+    "Content pillars"
+  ],
+  "human_in_loop": {
+    "required": true,
+    "reviewer_role": "marketing-lead",
+    "instructions": [
+      "Confirm personas reflect the right audience segments.",
+      "Approve the keyword opportunity direction before planning begins.",
+      "Reject if the content pillars do not fit the campaign strategy."
+    ]
+  },
+  "manager": {
+    "title": "Research Manager",
+    "approval_gates": [
+      "Audience segments are clearly prioritized.",
+      "Keyword clusters align to search intent.",
+      "Competitor gaps map to realistic opportunities."
+    ],
+    "resource_focus": [
+      "Audience value",
+      "Search demand",
+      "Strategic differentiation"
+    ]
+  },
+  "workers": [
+    {
+      "role": "Audience Researcher",
+      "responsibilities": [
+        "Build customer personas.",
+        "Map pain points and buying triggers."
+      ],
+      "automations": [
+        "Aggregate survey/interview notes.",
+        "Summarize audience themes."
+      ],
+      "deliverable": "Persona pack"
+    },
+    {
+      "role": "SEO Research Analyst",
+      "responsibilities": [
+        "Cluster target keywords.",
+        "Identify ranking opportunities and SERP gaps."
+      ],
+      "automations": [
+        "Compile keyword opportunity tables.",
+        "Flag low-competition priority terms."
+      ],
+      "deliverable": "Keyword gap map"
+    }
+  ]
+}

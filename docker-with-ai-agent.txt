@@ -1,0 +1,15 @@
+docker with ai agent, that manages marketing ai agents assembly line. automate the marketing process with managers and worker teams.
+
+three layers 
+1) main marketing docker
+2) node dockers - each node represents the different part of the digital marketing proccess
+3) networking within main marketing docker between the node dockers.
+
+
+
+three tier agentic ai organization
+1) master- coordinator and creates reports (master docker ai)
+2) manager- manages ai team, approves work and manages resources (resides in node docker)
+3) worker- completes tasks/ and control and make automations
+
+all agents use picoclaw for ai agents with local models
